@@ -1,0 +1,61 @@
+{
+  "tasks": [
+    {
+      "id": "startup-health-check",
+      "kind": "powershell",
+      "script": "scripts/health_check.ps1",
+      "args": [],
+      "enabled": true,
+      "trigger": {
+        "type": "interval",
+        "interval_seconds": 1800,
+        "run_on_startup": true
+      },
+      "working_directory": ".",
+      "env": {},
+      "max_retries": 1,
+      "retry_delay_seconds": 30,
+      "timeout_seconds": 120
+    },
+    {
+      "id": "python-heartbeat",
+      "kind": "python",
+      "script": "scripts/heartbeat.py",
+      "args": [],
+      "enabled": true,
+      "trigger": {
+        "type": "interval",
+        "interval_seconds": 900,
+        "run_on_startup": true
+      },
+      "working_directory": ".",
+      "env": {},
+      "max_retries": 2,
+      "retry_delay_seconds": 20,
+      "timeout_seconds": 120
+    },
+    {
+      "id": "claude-app-watcher",
+      "kind": "python",
+      "script": "scripts/app_watcher.py",
+      "args": ["--target", "claude.exe@WindowsApps", "--label", "Claude Desktop", "--on", "both"],
+      "enabled": true,
+      "trigger": {
+        "type": "interval",
+        "interval_seconds": 30,
+        "run_on_startup": true
+      },
+      "working_directory": ".",
+      "env": {
+        "DISCORD_WEBHOOK_URL": "REPLACE_WITH_DISCORD_WEBHOOK_URL"
+      },
+      "max_retries": 1,
+      "retry_delay_seconds": 30,
+      "timeout_seconds": 60,
+      "expected_result": {
+        "allowed_exit_codes": [0],
+        "contains_stdout": "OK"
+      }
+    }
+  ]
+}

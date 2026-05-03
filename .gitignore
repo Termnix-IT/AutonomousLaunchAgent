@@ -1,0 +1,13 @@
+config/tasks.json
+
+data/
+logs/
+
+__pycache__/
+*.pyc
+
+CLAUDE.md
+.claude
+
+TASK_MANUAL.md
+STRUCTURE.md
